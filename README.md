@@ -3,8 +3,7 @@
 ### AI-Powered Meeting & Follow-up Assistant
 
 Meet Flow AI is an intelligent meeting lifecycle assistant that automates the complete meeting workflow — from scheduling and agenda generation to transcript analysis, action-item extraction, Notion synchronization, and follow-up emails.
-
-Built for **Track 2 – AI Meeting & Follow-up Assistant**.
+.
 
 ---
 
