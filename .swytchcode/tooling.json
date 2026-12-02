@@ -1,0 +1,1560 @@
+{
+  "editor": "none",
+  "integrations": {
+    "Gmail.gmail": {
+      "version": "v1"
+    },
+    "Google Calendar.calendar": {
+      "version": "v3"
+    },
+    "Notion.notion": {
+      "version": "2.0.0"
+    },
+    "Resend.resend": {
+      "version": "1.5.0"
+    },
+    "Zoom.zoom": {
+      "version": "v2"
+    }
+  },
+  "mode": "sandbox",
+  "tools": {
+    "calendar.event.create": {
+      "desc": "Creates an event.",
+      "inputs": [
+        {
+          "calendarId": {
+            "LOCATION": "path",
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "conferenceDataVersion": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "INT"
+          }
+        },
+        {
+          "eventLabelVersion": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "INT"
+          }
+        },
+        {
+          "maxAttendees": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "INT"
+          }
+        },
+        {
+          "sendNotifications": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "BOOL"
+          }
+        },
+        {
+          "sendUpdates": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "supportsAttachments": {
+            "LOCATION": "query",
+            "REQUIRED": false,
+            "TYPE": "BOOL"
+          }
+        },
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "anyoneCanAddSelf": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "attachments": {
+                  "items": {
+                    "properties": {
+                      "fileId": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "fileUrl": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "iconLink": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "mimeType": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "title": {
+                        "required": false,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "attendees": {
+                  "items": {
+                    "properties": {
+                      "additionalGuests": {
+                        "required": false,
+                        "type": "integer"
+                      },
+                      "asyncOperation": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "comment": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "displayName": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "email": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "id": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "optional": {
+                        "required": false,
+                        "type": "boolean"
+                      },
+                      "organizer": {
+                        "required": false,
+                        "type": "boolean"
+                      },
+                      "resource": {
+                        "required": false,
+                        "type": "boolean"
+                      },
+                      "responseStatus": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "self": {
+                        "required": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "attendeesOmitted": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "birthdayProperties": {
+                  "properties": {
+                    "contact": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "customTypeName": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "type": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "colorId": {
+                  "required": false,
+                  "type": "string"
+                },
+                "conferenceData": {
+                  "properties": {
+                    "conferenceId": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "conferenceSolution": {
+                      "properties": {
+                        "iconUri": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "key": {
+                          "properties": {
+                            "type": {
+                              "required": false,
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "name": {
+                          "required": false,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "createRequest": {
+                      "properties": {
+                        "conferenceSolutionKey": {
+                          "properties": {
+                            "type": {
+                              "required": false,
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "requestId": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "status": {
+                          "properties": {
+                            "statusCode": {
+                              "required": false,
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "entryPoints": {
+                      "items": {
+                        "properties": {
+                          "accessCode": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "entryPointFeatures": {
+                            "required": false,
+                            "type": "[]STRING"
+                          },
+                          "entryPointType": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "label": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "meetingCode": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "passcode": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "password": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "pin": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "regionCode": {
+                            "required": false,
+                            "type": "string"
+                          },
+                          "uri": {
+                            "required": false,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "required": false,
+                      "type": "array"
+                    },
+                    "notes": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "parameters": {
+                      "properties": {
+                        "addOnParameters": {
+                          "properties": {
+                            "parameters": {
+                              "required": false,
+                              "type": "map[STRING]STRING"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "signature": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "created": {
+                  "required": false,
+                  "type": "TIMESTAMP"
+                },
+                "creator": {
+                  "required": false,
+                  "type": "object"
+                },
+                "description": {
+                  "required": false,
+                  "type": "string"
+                },
+                "end": {
+                  "properties": {
+                    "date": {
+                      "required": false,
+                      "type": "DATE"
+                    },
+                    "dateTime": {
+                      "required": false,
+                      "type": "TIMESTAMP"
+                    },
+                    "timeZone": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "endTimeUnspecified": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "etag": {
+                  "required": false,
+                  "type": "string"
+                },
+                "eventLabelId": {
+                  "required": false,
+                  "type": "string"
+                },
+                "eventType": {
+                  "required": false,
+                  "type": "string"
+                },
+                "extendedProperties": {
+                  "required": false,
+                  "type": "object"
+                },
+                "focusTimeProperties": {
+                  "properties": {
+                    "autoDeclineMode": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "chatStatus": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "declineMessage": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "gadget": {
+                  "required": false,
+                  "type": "object"
+                },
+                "guestsCanInviteOthers": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "guestsCanModify": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "guestsCanSeeOtherGuests": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "hangoutLink": {
+                  "required": false,
+                  "type": "string"
+                },
+                "htmlLink": {
+                  "required": false,
+                  "type": "string"
+                },
+                "iCalUID": {
+                  "required": false,
+                  "type": "string"
+                },
+                "id": {
+                  "required": false,
+                  "type": "string"
+                },
+                "kind": {
+                  "required": false,
+                  "type": "string"
+                },
+                "location": {
+                  "required": false,
+                  "type": "string"
+                },
+                "locked": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "organizer": {
+                  "required": false,
+                  "type": "object"
+                },
+                "originalStartTime": {
+                  "properties": {
+                    "date": {
+                      "required": false,
+                      "type": "DATE"
+                    },
+                    "dateTime": {
+                      "required": false,
+                      "type": "TIMESTAMP"
+                    },
+                    "timeZone": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "outOfOfficeProperties": {
+                  "properties": {
+                    "autoDeclineMode": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "declineMessage": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "privateCopy": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "recurrence": {
+                  "required": false,
+                  "type": "[]STRING"
+                },
+                "recurringEventId": {
+                  "required": false,
+                  "type": "string"
+                },
+                "reminders": {
+                  "required": false,
+                  "type": "object"
+                },
+                "sequence": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "source": {
+                  "required": false,
+                  "type": "object"
+                },
+                "start": {
+                  "properties": {
+                    "date": {
+                      "required": false,
+                      "type": "DATE"
+                    },
+                    "dateTime": {
+                      "required": false,
+                      "type": "TIMESTAMP"
+                    },
+                    "timeZone": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "status": {
+                  "required": false,
+                  "type": "string"
+                },
+                "summary": {
+                  "required": false,
+                  "type": "string"
+                },
+                "transparency": {
+                  "required": false,
+                  "type": "string"
+                },
+                "updated": {
+                  "required": false,
+                  "type": "TIMESTAMP"
+                },
+                "visibility": {
+                  "required": false,
+                  "type": "string"
+                },
+                "workingLocationProperties": {
+                  "properties": {
+                    "customLocation": {
+                      "required": false,
+                      "type": "object"
+                    },
+                    "homeOffice": {
+                      "required": false,
+                      "type": "any"
+                    },
+                    "officeLocation": {
+                      "required": false,
+                      "type": "object"
+                    },
+                    "type": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Google Calendar.calendar@v3",
+      "method_hash": "e5b29ee3558da27dfb2924eb3c6a275b80c76aaa73cd58b7e7360e0eb80cea0f",
+      "output": {
+        "schema": {
+          "properties": {
+            "anyoneCanAddSelf": {
+              "required": false,
+              "type": "boolean"
+            },
+            "attachments": {
+              "items": {
+                "properties": {
+                  "fileId": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "fileUrl": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "iconLink": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "mimeType": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "title": {
+                    "required": false,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "required": false,
+              "type": "array"
+            },
+            "attendees": {
+              "items": {
+                "properties": {
+                  "additionalGuests": {
+                    "required": false,
+                    "type": "integer"
+                  },
+                  "asyncOperation": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "comment": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "displayName": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "email": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "optional": {
+                    "required": false,
+                    "type": "boolean"
+                  },
+                  "organizer": {
+                    "required": false,
+                    "type": "boolean"
+                  },
+                  "resource": {
+                    "required": false,
+                    "type": "boolean"
+                  },
+                  "responseStatus": {
+                    "required": false,
+                    "type": "string"
+                  },
+                  "self": {
+                    "required": false,
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "required": false,
+              "type": "array"
+            },
+            "attendeesOmitted": {
+              "required": false,
+              "type": "boolean"
+            },
+            "birthdayProperties": {
+              "properties": {
+                "contact": {
+                  "required": false,
+                  "type": "string"
+                },
+                "customTypeName": {
+                  "required": false,
+                  "type": "string"
+                },
+                "type": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "colorId": {
+              "required": false,
+              "type": "string"
+            },
+            "conferenceData": {
+              "properties": {
+                "conferenceId": {
+                  "required": false,
+                  "type": "string"
+                },
+                "conferenceSolution": {
+                  "properties": {
+                    "iconUri": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "key": {
+                      "properties": {
+                        "type": {
+                          "required": false,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "name": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "createRequest": {
+                  "properties": {
+                    "conferenceSolutionKey": {
+                      "properties": {
+                        "type": {
+                          "required": false,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "status": {
+                      "properties": {
+                        "statusCode": {
+                          "required": false,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                "entryPoints": {
+                  "items": {
+                    "properties": {
+                      "accessCode": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "entryPointFeatures": {
+                        "required": false,
+                        "type": "[]STRING"
+                      },
+                      "entryPointType": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "label": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "meetingCode": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "passcode": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "password": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "pin": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "regionCode": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "uri": {
+                        "required": false,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "notes": {
+                  "required": false,
+                  "type": "string"
+                },
+                "parameters": {
+                  "properties": {
+                    "addOnParameters": {
+                      "properties": {
+                        "parameters": {
+                          "required": false,
+                          "type": "map[STRING]STRING"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                "signature": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "created": {
+              "required": false,
+              "type": "TIMESTAMP"
+            },
+            "creator": {
+              "required": false,
+              "type": "object"
+            },
+            "description": {
+              "required": false,
+              "type": "string"
+            },
+            "end": {
+              "properties": {
+                "date": {
+                  "required": false,
+                  "type": "DATE"
+                },
+                "dateTime": {
+                  "required": false,
+                  "type": "TIMESTAMP"
+                },
+                "timeZone": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "endTimeUnspecified": {
+              "required": false,
+              "type": "boolean"
+            },
+            "etag": {
+              "required": false,
+              "type": "string"
+            },
+            "eventLabelId": {
+              "required": false,
+              "type": "string"
+            },
+            "eventType": {
+              "required": false,
+              "type": "string"
+            },
+            "extendedProperties": {
+              "required": false,
+              "type": "object"
+            },
+            "focusTimeProperties": {
+              "properties": {
+                "autoDeclineMode": {
+                  "required": false,
+                  "type": "string"
+                },
+                "chatStatus": {
+                  "required": false,
+                  "type": "string"
+                },
+                "declineMessage": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "gadget": {
+              "required": false,
+              "type": "object"
+            },
+            "guestsCanInviteOthers": {
+              "required": false,
+              "type": "boolean"
+            },
+            "guestsCanModify": {
+              "required": false,
+              "type": "boolean"
+            },
+            "guestsCanSeeOtherGuests": {
+              "required": false,
+              "type": "boolean"
+            },
+            "hangoutLink": {
+              "required": false,
+              "type": "string"
+            },
+            "htmlLink": {
+              "required": false,
+              "type": "string"
+            },
+            "iCalUID": {
+              "required": false,
+              "type": "string"
+            },
+            "id": {
+              "required": false,
+              "type": "string"
+            },
+            "kind": {
+              "required": false,
+              "type": "string"
+            },
+            "location": {
+              "required": false,
+              "type": "string"
+            },
+            "locked": {
+              "required": false,
+              "type": "boolean"
+            },
+            "organizer": {
+              "required": false,
+              "type": "object"
+            },
+            "originalStartTime": {
+              "properties": {
+                "date": {
+                  "required": false,
+                  "type": "DATE"
+                },
+                "dateTime": {
+                  "required": false,
+                  "type": "TIMESTAMP"
+                },
+                "timeZone": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "outOfOfficeProperties": {
+              "properties": {
+                "autoDeclineMode": {
+                  "required": false,
+                  "type": "string"
+                },
+                "declineMessage": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "privateCopy": {
+              "required": false,
+              "type": "boolean"
+            },
+            "recurrence": {
+              "required": false,
+              "type": "[]STRING"
+            },
+            "recurringEventId": {
+              "required": false,
+              "type": "string"
+            },
+            "reminders": {
+              "required": false,
+              "type": "object"
+            },
+            "sequence": {
+              "required": false,
+              "type": "integer"
+            },
+            "source": {
+              "required": false,
+              "type": "object"
+            },
+            "start": {
+              "properties": {
+                "date": {
+                  "required": false,
+                  "type": "DATE"
+                },
+                "dateTime": {
+                  "required": false,
+                  "type": "TIMESTAMP"
+                },
+                "timeZone": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "status": {
+              "required": false,
+              "type": "string"
+            },
+            "summary": {
+              "required": false,
+              "type": "string"
+            },
+            "transparency": {
+              "required": false,
+              "type": "string"
+            },
+            "updated": {
+              "required": false,
+              "type": "TIMESTAMP"
+            },
+            "visibility": {
+              "required": false,
+              "type": "string"
+            },
+            "workingLocationProperties": {
+              "properties": {
+                "customLocation": {
+                  "required": false,
+                  "type": "object"
+                },
+                "homeOffice": {
+                  "required": false,
+                  "type": "any"
+                },
+                "officeLocation": {
+                  "required": false,
+                  "type": "object"
+                },
+                "type": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "status": 200
+      },
+      "summary": "Creates an event.",
+      "type": "method"
+    },
+    "gmail.user.send.create": {
+      "desc": "Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers. For more information, see [Create and send draft emails](https://developers.google.com/workspace/gmail/api/guides/drafts).",
+      "inputs": [
+        {
+          "userId": {
+            "LOCATION": "path",
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "id": {
+                  "required": false,
+                  "type": "string"
+                },
+                "message": {
+                  "properties": {
+                    "classificationLabelValues": {
+                      "items": {
+                        "properties": {
+                          "fields": {
+                            "items": {
+                              "properties": {
+                                "fieldId": {
+                                  "required": false,
+                                  "type": "string"
+                                },
+                                "selection": {
+                                  "required": false,
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "required": false,
+                            "type": "array"
+                          },
+                          "labelId": {
+                            "required": false,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "required": false,
+                      "type": "array"
+                    },
+                    "historyId": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "id": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "internalDate": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "labelIds": {
+                      "required": false,
+                      "type": "[]STRING"
+                    },
+                    "payload": {
+                      "properties": {
+                        "body": {
+                          "properties": {
+                            "attachmentId": {
+                              "required": false,
+                              "type": "string"
+                            },
+                            "data": {
+                              "required": false,
+                              "type": "string"
+                            },
+                            "size": {
+                              "required": false,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "filename": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "headers": {
+                          "items": {
+                            "properties": {
+                              "name": {
+                                "required": false,
+                                "type": "string"
+                              },
+                              "value": {
+                                "required": false,
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "required": false,
+                          "type": "array"
+                        },
+                        "mimeType": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "partId": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "parts": {
+                          "items": {
+                            "properties": {},
+                            "type": "object"
+                          },
+                          "required": false,
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "raw": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "sizeEstimate": {
+                      "required": false,
+                      "type": "integer"
+                    },
+                    "snippet": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "threadId": {
+                      "required": false,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Gmail.gmail@v1",
+      "method_hash": "ac868f471cba9a42b9f433978039a4c647d5244220a43580ab711faf669873de",
+      "output": {
+        "schema": {
+          "properties": {
+            "classificationLabelValues": {
+              "items": {
+                "properties": {
+                  "fields": {
+                    "items": {
+                      "properties": {
+                        "fieldId": {
+                          "required": false,
+                          "type": "string"
+                        },
+                        "selection": {
+                          "required": false,
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "required": false,
+                    "type": "array"
+                  },
+                  "labelId": {
+                    "required": false,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "required": false,
+              "type": "array"
+            },
+            "historyId": {
+              "required": false,
+              "type": "string"
+            },
+            "id": {
+              "required": false,
+              "type": "string"
+            },
+            "internalDate": {
+              "required": false,
+              "type": "string"
+            },
+            "labelIds": {
+              "required": false,
+              "type": "[]STRING"
+            },
+            "payload": {
+              "properties": {
+                "body": {
+                  "properties": {
+                    "attachmentId": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "data": {
+                      "required": false,
+                      "type": "string"
+                    },
+                    "size": {
+                      "required": false,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "filename": {
+                  "required": false,
+                  "type": "string"
+                },
+                "headers": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "value": {
+                        "required": false,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "mimeType": {
+                  "required": false,
+                  "type": "string"
+                },
+                "partId": {
+                  "required": false,
+                  "type": "string"
+                },
+                "parts": {
+                  "items": {
+                    "properties": {},
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "raw": {
+              "required": false,
+              "type": "string"
+            },
+            "sizeEstimate": {
+              "required": false,
+              "type": "integer"
+            },
+            "snippet": {
+              "required": false,
+              "type": "string"
+            },
+            "threadId": {
+              "required": false,
+              "type": "string"
+            }
+          }
+        },
+        "status": 200
+      },
+      "summary": "Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers",
+      "type": "method"
+    },
+    "notion.comment.create": {
+      "desc": "Creates a comment in a page or existing discussion thread.",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "parent": {
+                  "required": true,
+                  "type": "object"
+                },
+                "rich_text": {
+                  "required": true,
+                  "type": "[]ANY"
+                }
+              },
+              "required": [
+                "parent",
+                "rich_text"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "Notion.notion@2.0.0",
+      "method_hash": "3f29238deecb16d5c8e80eb295717b6fbc59c62f385bb2b4d71338fa1c74f0ca",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 200
+      },
+      "summary": "Create comment",
+      "type": "method"
+    },
+    "resend.email.create": {
+      "desc": "",
+      "inputs": [
+        {
+          "Idempotency-Key": {
+            "LOCATION": "header",
+            "REQUIRED": false,
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "attachments": {
+                  "items": {
+                    "properties": {
+                      "content": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "content_id": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "content_type": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "filename": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "path": {
+                        "required": false,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "bcc": {
+                  "required": false,
+                  "type": "any"
+                },
+                "cc": {
+                  "required": false,
+                  "type": "any"
+                },
+                "from": {
+                  "required": true,
+                  "type": "string"
+                },
+                "headers": {
+                  "required": false,
+                  "type": "object"
+                },
+                "html": {
+                  "required": false,
+                  "type": "string"
+                },
+                "reply_to": {
+                  "required": false,
+                  "type": "any"
+                },
+                "scheduled_at": {
+                  "required": false,
+                  "type": "string"
+                },
+                "subject": {
+                  "required": true,
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "required": false,
+                        "type": "string"
+                      },
+                      "value": {
+                        "required": false,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "required": false,
+                  "type": "array"
+                },
+                "template": {
+                  "required": false,
+                  "type": "any"
+                },
+                "text": {
+                  "required": false,
+                  "type": "string"
+                },
+                "to": {
+                  "required": true,
+                  "type": "any"
+                },
+                "topic_id": {
+                  "required": false,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "subject"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "Resend.resend@1.5.0",
+      "method_hash": "c7cfee80cf9d26d081e9771ab08dd4cfc0394ef82face36e9dcd9e034d0fc5ac",
+      "output": {
+        "schema": {
+          "properties": {
+            "id": {
+              "required": false,
+              "type": "string"
+            }
+          }
+        },
+        "status": 200
+      },
+      "summary": "Send an email",
+      "type": "method"
+    },
+    "resend.send.create": {
+      "desc": "",
+      "inputs": [
+        {
+          "id": {
+            "LOCATION": "path",
+            "TYPE": "STRING"
+          }
+        },
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": false,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "scheduled_at": {
+                  "required": false,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Resend.resend@1.5.0",
+      "method_hash": "23bb9b574487d8d9ec8c7c187ced90ae6bcfee1ba0e80ab3df3c7246f0647ccf",
+      "output": {
+        "schema": {
+          "properties": {
+            "id": {
+              "required": false,
+              "type": "string"
+            }
+          }
+        },
+        "status": 200
+      },
+      "summary": "Send or schedule a broadcast",
+      "type": "method"
+    },
+    "zoom.meeting.create": {
+      "desc": "Create a meeting for a user \u003caside\u003eThe expiration time of start_url is two hours. But for API users, the expiration time is 90 days.\u003c/aside\u003e",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "schedule_for": {
+                  "required": false,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "integration": "Zoom.zoom@v2",
+      "method_hash": "3337aa6e6360fb51c0ffc0890b45cad5f8d1871d611eb4bdc5b9fba4e85af903",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 201
+      },
+      "summary": "Create a meeting",
+      "type": "method"
+    }
+  },
+  "version": "2.20.4"
+}
